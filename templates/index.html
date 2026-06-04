@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-globe"></i> Language Translator</h1>
+                <p>Translate text between multiple languages instantly</p>
+            </div>
+        </header>
+
+        <main class="translator-container">
+            <div class="translator-card">
+                <!-- Language Selection Row -->
+                <div class="language-selector">
+                    <div class="language-group">
+                        <label for="source-lang">From:</label>
+                        <select id="source-lang" class="language-select">
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+                    <button id="swap-btn" class="swap-button" title="Swap languages">
+                        <i class="fas fa-arrow-right-arrow-left"></i>
+                    </button>
+
+                    <div class="language-group">
+                        <label for="target-lang">To:</label>
+                        <select id="target-lang" class="language-select">
+                            <option value="es">Spanish</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Input and Output Sections -->
+                <div class="content-area">
+                    <!-- Left Panel: Input -->
+                    <div class="panel input-panel">
+                        <div class="panel-header">
+                            <h3>Source Text</h3>
+                            <div class="char-count">
+                                <span id="char-count">0</span> / 5000
+                            </div>
+                        </div>
+                        <textarea
+                            id="input-text"
+                            class="text-input"
+                            placeholder="Enter text to translate..."
+                            maxlength="5000"
+                        ></textarea>
+                        <div class="panel-footer">
+                            <button id="clear-input-btn" class="btn btn-secondary" title="Clear input">
+                                <i class="fas fa-trash"></i> Clear
+                            </button>
+                            <button id="tts-input-btn" class="btn btn-secondary" title="Text-to-Speech">
+                                <i class="fas fa-volume-up"></i> Speak
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Translation Button -->
+                    <div class="button-container">
+                        <button id="translate-btn" class="btn btn-primary">
+                            <i class="fas fa-wand-magic-sparkles"></i> Translate
+                        </button>
+                    </div>
+
+                    <!-- Right Panel: Output -->
+                    <div class="panel output-panel">
+                        <div class="panel-header">
+                            <h3>Translated Text</h3>
+                            <div id="translation-status" class="status-indicator"></div>
+                        </div>
+                        <div id="output-text" class="text-output" placeholder="Translation will appear here..."></div>
+                        <div class="panel-footer">
+                            <button id="copy-btn" class="btn btn-secondary" title="Copy to clipboard">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                            <button id="tts-output-btn" class="btn btn-secondary" title="Text-to-Speech">
+                                <i class="fas fa-volume-up"></i> Speak
+                            </button>
+                            <button id="download-btn" class="btn btn-secondary" title="Download as text file">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loader -->
+                <div id="loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p>Translating...</p>
+                </div>
+
+                <!-- Message Display -->
+                <div id="message" class="message hidden"></div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2>Features</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-language"></i>
+                        <h4>20+ Languages</h4>
+                        <p>Support for major languages around the world</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Instant Translation</h4>
+                        <p>Get translations in milliseconds</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-volume-up"></i>
+                        <h4>Text-to-Speech</h4>
+                        <p>Listen to translations in native pronunciation</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-copy"></i>
+                        <h4>Easy Copy</h4>
+                        <p>Copy translations with a single click</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
